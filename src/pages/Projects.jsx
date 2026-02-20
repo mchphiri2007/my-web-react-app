@@ -1,56 +1,41 @@
-function Projects() {
-  const projects = [
-    {
-      name: "Portfolio Website",
-      tech: "React, CSS, JavaScript",
-      description: "A futuristic portfolio website to showcase skills and projects, fully responsive and modern.",
-    },
-    {
-      name: "School Enrollment System",
-      tech: "PHP, MySQL, HTML, CSS",
-      description: "A full-featured school enrollment web app with admin and student modules.",
-    },
-    {
-      name: "POS System",
-      tech: "Python, Tkinter, MySQL",
-      description: "A point-of-sale desktop application with inventory management and receipts.",
-    },
-    {
-      name: "Todo Web App",
-      tech: "React, Bootstrap",
-      description: "A sleek, responsive to-do list application using React and Bootstrap components.",
-    },
-    {
-      name: "Java Banking App",
-      tech: "Java, OOP",
-      description: "A console-based banking system demonstrating object-oriented programming concepts.",
-    },
-    {
-      name: "HTML/CSS Landing Page",
-      tech: "HTML, CSS, JS",
-      description: "A modern landing page for a product or service with smooth animations and responsive design.",
-    },
-    {
-      name: "Weather App",
-      tech: "React, API, CSS",
-      description: "A real-time weather application using OpenWeather API with interactive UI.",
-    }
-  ];
+// src/pages/Projects.jsx
+import React from "react";
+import { Grid, Card, CardMedia, CardContent, Typography, CardActionArea } from "@mui/material";
+import { projects } from "../data/projects";
 
+const Projects = () => {
   return (
-    <section style={{ backgroundImage: "url('/projects-bg.png')" }}>
-      <h2>Projects</h2>
-      <div className="card-container">
-        {projects.map((proj, i) => (
-          <div className="card" key={i}>
-            <h3>{proj.name}</h3>
-            <p><strong>Tech Stack:</strong> {proj.tech}</p>
-            <p>{proj.description}</p>
-          </div>
+    <div style={{ padding: 20 }}>
+      <Typography variant="h4" gutterBottom style={{ textAlign: "center", marginBottom: 40 }}>
+        My Projects
+      </Typography>
+
+      <Grid container spacing={4}>
+        {projects.map((project, index) => (
+          <Grid item xs={12} sm={6} md={4} key={index}>
+            <Card elevation={5} sx={{ transition: "0.3s", "&:hover": { transform: "scale(1.05)" } }}>
+              <CardActionArea href={project.link} target="_blank">
+                <CardMedia
+                  component="img"
+                  height="180"
+                  image={project.image}
+                  alt={project.title}
+                />
+                <CardContent>
+                  <Typography variant="h6" gutterBottom>
+                    {project.title}
+                  </Typography>
+                  <Typography variant="body2" color="textSecondary">
+                    {project.description}
+                  </Typography>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Grid>
         ))}
-      </div>
-    </section>
+      </Grid>
+    </div>
   );
-}
+};
 
 export default Projects;
